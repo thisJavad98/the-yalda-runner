@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.1-1.5 2.3m0 2.9h.01"/></g></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></g></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zm5 5 5 5m0-5-5 5"/></g></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1c1.7 6.4 4.6 9.3 11 11-6.4 1.7-9.3 4.6-11 11C10.3 16.6 7.4 13.7 1 12 7.4 10.3 10.3 7.4 12 1Z" fill="currentColor"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.2 1.5.8l11-7.2a1 1 0 0 0 0-1.6l-11-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13V6a1.5 1.5 0 1 1 3 0v5h5.3c1.4 0 2.4 1.2 2.2 2.5l-.8 4.4a4 4 0 0 1-4 3.2h-1c-1.3 0-2.5-.6-3.3-1.6l-4.1-5a1.5 1.5 0 0 1 2.2-2Z"/><path d="M5.5 8A5.2 5.2 0 0 1 10.5 2M15 5a5 5 0 0 1 .8 2.5"/></g></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v7a5 5 0 0 1-10 0zm5 12v5m-4 1h8M7 5H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/></g></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M19.8 15.4A8.3 8.3 0 0 1 8.6 4.2a8.6 8.6 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 3v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 .7 6M4 5v5h5"/></g></symbol>
+</svg>
