@@ -25,7 +25,7 @@ function Controls() {
     <div className="shortcuts" role="group" aria-label="کنترل‌های بازی">
       <div className="shortcuts__desktop"><kbd lang="en" dir="ltr">Space</kbd><span>پرش</span></div>
       <div className="shortcuts__desktop"><kbd lang="en" dir="ltr">Esc</kbd><span>مکث</span></div>
-      <div className="shortcuts__touch"><Icon name="tap" /><span>برای پرش روی صحنه بزن</span></div>
+      <div className="shortcuts__touch"><Icon name="tap" /><span>لمس برای پرش</span></div>
     </div>
   );
 }
@@ -101,6 +101,49 @@ export function App() {
       moments.then((module) => module?.unmountAll());
     };
   }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const apply = () => {
+      const viewport = window.visualViewport;
+      const height = Math.round(viewport?.height ?? window.innerHeight);
+      const offset = Math.round(viewport?.offsetTop ?? 0);
+      root.style.setProperty('--app-height', `${height}px`);
+      root.style.setProperty('--app-offset', `${offset}px`);
+    };
+    apply();
+    const viewport = window.visualViewport;
+    viewport?.addEventListener('resize', apply);
+    viewport?.addEventListener('scroll', apply);
+    window.addEventListener('orientationchange', apply);
+    return () => {
+      viewport?.removeEventListener('resize', apply);
+      viewport?.removeEventListener('scroll', apply);
+      window.removeEventListener('orientationchange', apply);
+      root.style.removeProperty('--app-height');
+      root.style.removeProperty('--app-offset');
+    };
+  }, []);
+
+  useEffect(() => {
+    if (phase !== 'playing') return undefined;
+    document.body.classList.add('is-playing');
+    let blockScroll = false;
+    const start = (event) => {
+      const target = event.target;
+      blockScroll = !(target instanceof Element && target.closest('button, a, input, textarea, select'));
+    };
+    const move = (event) => {
+      if (blockScroll) event.preventDefault();
+    };
+    document.addEventListener('touchstart', start, { passive: true });
+    document.addEventListener('touchmove', move, { passive: false });
+    return () => {
+      document.body.classList.remove('is-playing');
+      document.removeEventListener('touchstart', start);
+      document.removeEventListener('touchmove', move);
+    };
+  }, [phase]);
 
   useEffect(() => {
     if (helpRef.current.open || storyRef.current.open) return;
@@ -222,7 +265,18 @@ export function App() {
         <section className="hero hero--film" data-enter aria-labelledby="game-title">
           <div className="wrap">
             <div className="hero-text game-frame">
-              <div className="stage" data-state={phase}>
+                <div
+                  className="stage"
+                  data-state={phase}
+                  onPointerDown={(event) => {
+                    if (phase !== 'playing' || !event.isPrimary || event.button !== 0) return;
+                    if (event.target.closest('button, a, input, textarea, select')) return;
+                    runner.jump();
+                  }}
+                  onContextMenu={(event) => {
+                    if (phase === 'playing') event.preventDefault();
+                  }}
+                >
                 <div className="lobby" hidden={onCourse}>
                   <picture className="cover" data-enter-media>
                     <source media="(max-width: 640px)" srcSet={mobileCoverUrl} />
@@ -242,10 +296,7 @@ export function App() {
                   </div>
                 </div>
 
-                <canvas ref={canvasRef} className="scene" aria-label="مسیر بازی یلدا بدو" tabIndex={-1} hidden={!onCourse} inert={covered}
-                  onPointerDown={(event) => {
-                    if (phase === 'playing' && event.isPrimary && event.button === 0) runner.jump();
-                  }}>
+                <canvas ref={canvasRef} className="scene" aria-label="مسیر بازی یلدا بدو. برای پرش، صحنه را لمس کنید." tabIndex={-1} hidden={!onCourse} inert={covered}>
                   مرورگرت نمی‌تونه صحنهٔ بازی رو نمایش بده.
                 </canvas>
                 {onCourse && (
@@ -255,11 +306,33 @@ export function App() {
                         <Fruit /><strong>{numbers.format(score)}</strong><span>انار</span>
                       </div>
                       <p className="run-chapter"><Icon name="moon" />{CHAPTERS[chapter]}</p>
-                      <button type="button" className="btn btn--secondary btn--icon" aria-label="مکث بازی" title="مکث بازی" onClick={() => setPhase('paused')}>
-                        <Icon name="pause" />
-                      </button>
+                      <div className="run-hud__actions">
+                        <button type="button" className="btn btn--secondary btn--icon sound-toggle" aria-label="صدای بازی" aria-pressed={sound} title={sound ? 'قطع صدا' : 'روشن کردن صدا'} onClick={toggleSound}>
+                          <Icon name={sound ? 'sound' : 'mute'} />
+                        </button>
+                        <button type="button" className="btn btn--secondary btn--icon" aria-label="مکث بازی" title="مکث بازی" onClick={() => setPhase('paused')}>
+                          <Icon name="pause" />
+                        </button>
+                      </div>
                     </div>
-                    <button type="button" className="btn btn--secondary jump-button" onClick={runner.jump}><Icon name="up" />پرش</button>
+                    {phase === 'playing' && (
+                      <button
+                        type="button"
+                        className="btn btn--secondary jump-button"
+                        aria-label="پرش"
+                        onPointerDown={(event) => {
+                          if (event.button > 0) return;
+                          event.stopPropagation();
+                          runner.jump();
+                        }}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          runner.jump();
+                        }}
+                      >
+                        <Icon name="up" /><span>پرش</span>
+                      </button>
+                    )}
                   </div>
                 )}
 
@@ -275,6 +348,9 @@ export function App() {
                           <Icon name={isEnd ? 'retry' : 'play'} />{isEnd ? 'بازی دوباره' : 'ادامهٔ بازی'}
                         </button>
                         <button type="button" className="btn btn--plain" onClick={home}>بازگشت به شروع</button>
+                        <button type="button" className="btn btn--secondary sound-toggle" aria-pressed={sound} onClick={toggleSound}>
+                          <Icon name={sound ? 'sound' : 'mute'} />{sound ? 'قطع صدا' : 'روشن کردن صدا'}
+                        </button>
                       </div>
                     </section>
                   </div>
@@ -307,7 +383,7 @@ export function App() {
       <InfoDialog dialogRef={helpRef} id="help-dialog" title="راهنمای بازی" icon="help">
         <p>روباه خودش می‌دوه. از روی کوزه‌ها و سبدها بپر و تا می‌تونی برای سفرهٔ یلدا انار جمع کن. هرچه جلوتر بری، روباه سریع‌تر می‌دوه.</p>
         <dl className="guide">
-          <div><dt>پرش</dt><dd><kbd lang="en" dir="ltr">Space</kbd>، <kbd>↑</kbd> یا لمس صحنه</dd></div>
+          <div><dt>پرش</dt><dd>لمس صحنه، دکمهٔ پرش، <kbd lang="en" dir="ltr">Space</kbd> یا <kbd>↑</kbd></dd></div>
           <div><dt>مکث و ادامه</dt><dd><kbd lang="en" dir="ltr">Esc</kbd> یا دکمهٔ مکث</dd></div>
           <div><dt>امتیاز</dt><dd>هر انار یک امتیازه.</dd></div>
         </dl>
