@@ -24,11 +24,11 @@ export function useRunner({ phase, canvasRef, onCollect, onJump, onEnd, onChapte
     if (!onCourse) return;
 
     const canvas = canvasRef.current;
-    const scene = createScene(canvas);
+    const draw = () => scene.draw(runnerRef.current);
+    const scene = createScene(canvas, draw);
     sceneRef.current = scene;
     if (!scene) return;
 
-    const draw = () => scene.draw(runnerRef.current);
     const resize = () => {
       scene.resize();
       draw();
