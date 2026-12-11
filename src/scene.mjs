@@ -3,7 +3,7 @@ import { GROUND, WORLD_HEIGHT } from './runner.mjs';
 import { gradient, makeScenery, repeatTile } from './scenery.mjs';
 import fruitUrl from '../assets/pomegranate.svg?url';
 
-export const CHAPTERS = ['کوچهٔ انار', 'بازار چراغ‌ها', 'بام‌های سحر'];
+export const CHAPTERS = ['کوچهٔ انارها', 'بازار فانوس‌ها', 'سپیده‌دم'];
 export const chapterAt = (distance) => Math.floor(distance / 3700) % CHAPTERS.length;
 
 function paintPot(ctx, x, y, width, height, theme) {

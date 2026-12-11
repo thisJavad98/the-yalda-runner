@@ -9,7 +9,7 @@ import { createSound } from './sound.mjs';
 import { useRunner } from './use-runner.js';
 
 const numbers = new Intl.NumberFormat('fa-IR');
-const storySource = 'https://ich.unesco.org/en/RL/yald-chella-01877';
+const storySource = 'https://ich.unesco.org/en/Decisions/17.COM/7.b.15';
 const publicAssets = new URL(import.meta.env.BASE_URL + 'assets/', document.baseURI);
 
 function Icon({ name }) {
@@ -22,10 +22,10 @@ function Fruit({ size = 28, className }) {
 
 function Controls() {
   return (
-    <div className="shortcuts" role="group" aria-label="کنترل‌های بازی">
+    <div className="shortcuts" role="group" aria-label="میان‌برهای بازی">
       <div className="shortcuts__desktop"><kbd lang="en" dir="ltr">Space</kbd><span>پرش</span></div>
-      <div className="shortcuts__desktop"><kbd lang="en" dir="ltr">Esc</kbd><span>مکث</span></div>
-      <div className="shortcuts__touch"><Icon name="tap" /><span>لمس برای پرش</span></div>
+      <div className="shortcuts__desktop"><kbd lang="en" dir="ltr">Esc</kbd><span>مکث و ادامه</span></div>
+      <div className="shortcuts__touch"><Icon name="tap" /><span>برای پرش، روی مسیر بزن</span></div>
     </div>
   );
 }
@@ -36,7 +36,7 @@ function InfoDialog({ dialogRef, id, title, icon, children }) {
       <div className="dialog__head">
         <h2 id={id + '-title'}><Icon name={icon} />{title}</h2>
         <form method="dialog">
-          <button type="submit" className="btn btn--secondary btn--icon" aria-label="بستن پنجره"><Icon name="close" /></button>
+          <button type="submit" className="btn btn--secondary btn--icon" aria-label="بستن این پنجره"><Icon name="close" /></button>
         </form>
       </div>
       {children}
@@ -236,25 +236,26 @@ export function App() {
   const onCourse = phase !== 'lobby';
   const covered = phase === 'paused' || phase === 'ended';
   const isEnd = phase === 'ended';
+  const soundAction = sound ? 'قطع صدا' : 'فعال کردن صدا';
 
   return (
     <>
       <header className="nav top">
         <div className="wrap top__inner">
-          <a className="skip-link" href="#game">رفتن به بازی</a>
-          <a className="brand" href="./" aria-label="صفحهٔ شروع یلدا بدو" onClick={(event) => {
+          <a className="skip-link" href="#game">مستقیم به بازی برو</a>
+          <a className="brand" href="./" aria-label="چله‌تاز، صفحهٔ شروع" onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             home();
           }}>
             <span className="brand__mark"><Fruit size={27} /></span>
-            <span>یلدا بدو</span>
+            <span>چله‌تاز</span>
           </a>
           <div className="top__tools">
             <button type="button" className="btn btn--secondary help-button" aria-haspopup="dialog" aria-controls="help-dialog" onClick={() => openDialog(helpRef)}>
-              <Icon name="help" /><span>راهنمای بازی</span>
+              <Icon name="help" /><span>روش بازی</span>
             </button>
-            <button type="button" className="btn btn--secondary btn--icon" aria-label="صدای بازی" aria-pressed={sound} title={sound ? 'قطع صدا' : 'روشن کردن صدا'} onClick={toggleSound}>
+            <button type="button" className="btn btn--secondary btn--icon" aria-label="جلوه‌های صوتی" aria-pressed={sound} title={soundAction} onClick={toggleSound}>
               <Icon name={sound ? 'sound' : 'mute'} />
             </button>
           </div>
@@ -280,37 +281,37 @@ export function App() {
                 <div className="lobby" hidden={onCourse}>
                   <picture className="cover" data-enter-media>
                     <source media="(max-width: 640px)" srcSet={mobileCoverUrl} />
-                    <img src={coverUrl} width="1536" height="1024" alt="روباه کوچکی با شال سبز در کوچه‌ای با فانوس، انار و هندوانه می‌دود." fetchPriority="high" />
+                    <img src={coverUrl} width="1536" height="1024" alt="روباهی با شال سبز از کنار فانوس‌ها و انارهای کوچه می‌دود." fetchPriority="high" />
                   </picture>
                   <div className="lobby__copy" data-moment="cursor-spotlight" data-moment-opts='{"rest":[0.77,0.53],"radius":530,"grid":false}'>
                     <div className="lobby__content">
-                      <p className="chapter"><Icon name="spark" />بازی رانرِ شب چله</p>
-                      <h1 id="game-title" data-enter-whole>یلدا <span>بدو</span></h1>
-                      <p className="hero__lead">با روباه کوچولو از کوچه‌های چراغانی بگذر، از روی کوزه‌ها بپر و برای سفرهٔ یلدا انار جمع کن.</p>
+                      <p className="chapter"><Icon name="spark" />بازی رکوردی شب یلدا</p>
+                      <h1 id="game-title" data-enter-whole>چله‌<span>تاز</span></h1>
+                      <p className="hero__lead">با روباه از روی کوزه‌ها بپر و برای سفرهٔ شب چله انار جمع کن.</p>
                       <div className="btn-row">
                         <button ref={startRef} type="button" className="btn btn--primary btn--xl" onClick={start}>
-                          <Icon name="play" />شروع بازی
+                          <Icon name="play" />بازی را شروع کن
                         </button>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <canvas ref={canvasRef} className="scene" aria-label="مسیر بازی یلدا بدو. برای پرش، صحنه را لمس کنید." tabIndex={-1} hidden={!onCourse} inert={covered}>
-                  مرورگرت نمی‌تونه صحنهٔ بازی رو نمایش بده.
+                <canvas ref={canvasRef} className="scene" aria-label="مسیر چله‌تاز. برای پرش، روی مسیر بزن یا کلید فاصله را فشار بده." tabIndex={-1} hidden={!onCourse} inert={covered}>
+                  مرورگرت نمی‌تواند مسیر بازی را نمایش دهد.
                 </canvas>
                 {onCourse && (
                   <div className="run-controls" inert={covered}>
                     <div className="run-hud">
-                      <div className="run-score" aria-label={numbers.format(score) + ' انار در این دور'}>
+                      <div className="run-score" role="group" aria-label="امتیاز این دور">
                         <Fruit /><strong>{numbers.format(score)}</strong><span>انار</span>
                       </div>
                       <p className="run-chapter"><Icon name="moon" />{CHAPTERS[chapter]}</p>
                       <div className="run-hud__actions">
-                        <button type="button" className="btn btn--secondary btn--icon sound-toggle" aria-label="صدای بازی" aria-pressed={sound} title={sound ? 'قطع صدا' : 'روشن کردن صدا'} onClick={toggleSound}>
+                        <button type="button" className="btn btn--secondary btn--icon sound-toggle" aria-label="جلوه‌های صوتی" aria-pressed={sound} title={soundAction} onClick={toggleSound}>
                           <Icon name={sound ? 'sound' : 'mute'} />
                         </button>
-                        <button type="button" className="btn btn--secondary btn--icon" aria-label="مکث بازی" title="مکث بازی" onClick={() => setPhase('paused')}>
+                        <button type="button" className="btn btn--secondary btn--icon" aria-label="مکث" title="مکث" onClick={() => setPhase('paused')}>
                           <Icon name="pause" />
                         </button>
                       </div>
@@ -319,7 +320,6 @@ export function App() {
                       <button
                         type="button"
                         className="btn btn--secondary jump-button"
-                        aria-label="پرش"
                         onPointerDown={(event) => {
                           if (event.button > 0) return;
                           event.stopPropagation();
@@ -340,16 +340,16 @@ export function App() {
                   <div className="scrim">
                     <section className="run-panel" aria-labelledby="panel-title">
                       <Fruit size={62} className="run-panel__fruit" />
-                      {isEnd && newBest && <p className="chapter"><Icon name="spark" />رکورد تازه</p>}
-                      <h2 id="panel-title">{isEnd ? 'پایان بازی' : 'مکث بازی'}</h2>
-                      {isEnd && <p className="run-panel__score" role="status"><strong>{numbers.format(score)}</strong> انار جمع کردی</p>}
+                      {isEnd && newBest && <p className="chapter"><Icon name="spark" />رکورد شخصی تازه</p>}
+                      <h2 id="panel-title">{isEnd ? 'این دور تمام شد' : 'توقف موقت'}</h2>
+                      {isEnd && <p className="run-panel__score" role="status"><strong>{numbers.format(score)}</strong> انار جمع کردی.</p>}
                       <div className="run-panel__actions">
                         <button ref={panelRef} type="button" className="btn btn--primary" onClick={isEnd ? start : resume}>
-                          <Icon name={isEnd ? 'retry' : 'play'} />{isEnd ? 'بازی دوباره' : 'ادامهٔ بازی'}
+                          <Icon name={isEnd ? 'retry' : 'play'} />{isEnd ? 'دوباره بازی کن' : 'بازی را ادامه بده'}
                         </button>
-                        <button type="button" className="btn btn--plain" onClick={home}>بازگشت به شروع</button>
-                        <button type="button" className="btn btn--secondary sound-toggle" aria-pressed={sound} onClick={toggleSound}>
-                          <Icon name={sound ? 'sound' : 'mute'} />{sound ? 'قطع صدا' : 'روشن کردن صدا'}
+                        <button type="button" className="btn btn--plain" onClick={home}>برگشت به صفحهٔ شروع</button>
+                        <button type="button" className="btn btn--secondary sound-toggle" onClick={toggleSound}>
+                          <Icon name={sound ? 'sound' : 'mute'} />{soundAction}
                         </button>
                       </div>
                     </section>
@@ -358,41 +358,41 @@ export function App() {
               </div>
 
               <div className="game-bar">
-                <div className="record" aria-label={'بهترین رکورد، ' + numbers.format(record.best) + ' انار'}>
+                <div className="record">
                   <span className="record__icon"><Icon name="trophy" /></span>
                   <div className="record__text">
-                    <span>بهترین رکورد</span>
+                    <span>رکورد شخصی</span>
                     <span className="record__value"><b>{numbers.format(record.best)}</b> انار</span>
                   </div>
                 </div>
-                <div className="score-rule"><Fruit size={22} />هر انار، ۱ امتیاز</div>
+                <div className="score-rule"><Fruit size={22} />هر انار یک امتیاز</div>
                 <Controls />
               </div>
             </div>
 
             <footer className="foot">
               <button type="button" className="btn btn--plain story-button" aria-haspopup="dialog" aria-controls="story-dialog" onClick={() => openDialog(storyRef)}>
-                <Icon name="moon" />رسم شب چله
+                <Icon name="moon" />آیین شب چله
               </button>
-              <p>{record.available ? 'رکوردت در همین مرورگر می‌مونه.' : 'رکوردت تا وقتی این صفحه بازه می‌مونه.'}</p>
+              <p>{record.available ? 'رکوردت در همین مرورگر ذخیره می‌شود.' : 'رکورد فعلی فقط تا زمان بستن صفحه می‌ماند.'}</p>
             </footer>
           </div>
         </section>
       </main>
 
-      <InfoDialog dialogRef={helpRef} id="help-dialog" title="راهنمای بازی" icon="help">
-        <p>روباه خودش می‌دوه. از روی کوزه‌ها و سبدها بپر و تا می‌تونی برای سفرهٔ یلدا انار جمع کن. هرچه جلوتر بری، روباه سریع‌تر می‌دوه.</p>
+      <InfoDialog dialogRef={helpRef} id="help-dialog" title="روش بازی" icon="help">
+        <p>روباه خودش می‌دود و در طول مسیر سرعت می‌گیرد. از روی کوزه‌ها و سبدها بپر و انار جمع کن. اگر روباه به مانع بخورد، دور تمام می‌شود.</p>
         <dl className="guide">
-          <div><dt>پرش</dt><dd>لمس صحنه، دکمهٔ پرش، <kbd lang="en" dir="ltr">Space</kbd> یا <kbd>↑</kbd></dd></div>
-          <div><dt>مکث و ادامه</dt><dd><kbd lang="en" dir="ltr">Esc</kbd> یا دکمهٔ مکث</dd></div>
-          <div><dt>امتیاز</dt><dd>هر انار یک امتیازه.</dd></div>
+          <div><dt>پرش</dt><dd>روی مسیر یا دکمهٔ پرش بزن. با صفحه‌کلید، <kbd lang="en" dir="ltr">Space</kbd> یا کلید جهت بالا را بزن.</dd></div>
+          <div><dt>مکث و ادامه</dt><dd>از <kbd lang="en" dir="ltr">Esc</kbd> یا دکمه‌های روی صفحه استفاده کن.</dd></div>
+          <div><dt>امتیاز</dt><dd>هر انار یک امتیاز دارد.</dd></div>
         </dl>
       </InfoDialog>
 
-      <InfoDialog dialogRef={storyRef} id="story-dialog" title="رسم شب چله" icon="moon">
-        <p>یلدا یا شب چله، شب آخر پاییزه. خانواده‌ها دور سفره جمع می‌شن، قصه می‌گن و شعر می‌خونن. توی خیلی از خونه‌ها دیوان حافظ هم سر سفره‌ست.</p>
-        <p>چراغِ سفره نشانهٔ روشناییه و میوه‌های سرخ، مثل انار و هندوانه، یادآور گرما هستن. انارهایی که توی بازی جمع می‌کنی برای همین سفره‌ان.</p>
-        <a className="m-link source" href={storySource} target="_blank" rel="noopener">ثبت یلدا در یونسکو <span aria-hidden="true">↗</span></a>
+      <InfoDialog dialogRef={storyRef} id="story-dialog" title="آیین شب چله" icon="moon">
+        <p>در ایران و افغانستان، خانواده‌ها در آخرین شب پاییز دور سفرهٔ یلدا جمع می‌شوند، قصه می‌گویند و شعر می‌خوانند.</p>
+        <p>چراغ سفره نشانهٔ روشنایی است و میوه‌های سرخ، مثل انار و هندوانه، یادآور گرما هستند. روباه چله‌تاز هم برای همین سفره انار جمع می‌کند.</p>
+        <a className="m-link source" href={storySource} target="_blank" rel="noopener">یلدا در فهرست میراث ناملموس یونسکو <span aria-hidden="true">↗</span></a>
       </InfoDialog>
     </>
   );
