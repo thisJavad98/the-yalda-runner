@@ -72,7 +72,7 @@ export function App() {
     onCollect(total) {
       setScore(total);
       if (total > recordRef.current.best) updateRecord(saveRecord(recordRef.current, total, false));
-      if (sound) soundRef.current?.play('collect');
+      if (sound) soundRef.current?.play('collect', total);
     },
     onJump() {
       if (sound) soundRef.current?.play('jump');

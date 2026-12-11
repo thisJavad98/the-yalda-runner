@@ -153,17 +153,20 @@ export function createScene(canvas, onSpriteReady) {
       const x = at(fruit.x);
       if (x < -20 || x > width + 20) continue;
 
-      const y = ground - fruit.y;
+      const bob = reduced ? 0 : Math.sin(elapsed * 5.2 + fruit.x * 0.045) * 3.5;
+      const y = ground - fruit.y + bob;
+      const pulse = reduced ? 1 : 1 + Math.sin(elapsed * 6.4 + fruit.x * 0.03) * 0.04;
       ctx.fillStyle = '#ffad754b';
       ctx.beginPath();
-      ctx.arc(x, y, 17, 0, Math.PI * 2);
+      ctx.arc(x, y, 18 * pulse, 0, Math.PI * 2);
       ctx.fill();
       if (fruitImage.naturalWidth) {
-        ctx.drawImage(fruitImage, x - 16, y - 16, 32, 32);
+        const size = 32 * pulse;
+        ctx.drawImage(fruitImage, x - size / 2, y - size / 2, size, size);
       } else {
         ctx.fillStyle = '#fb7458';
         ctx.beginPath();
-        ctx.arc(x, y, 10, 0, Math.PI * 2);
+        ctx.arc(x, y, 10 * pulse, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -174,16 +177,21 @@ export function createScene(canvas, onSpriteReady) {
     ctx.fill();
     fox.draw(ctx, playerX, ground - elevation, runner, reduced, foxSize);
 
-    while (sparks.length && elapsed - sparks[0].time >= 0.42) sparks.shift();
+    while (sparks.length && elapsed - sparks[0].time >= 0.48) sparks.shift();
     for (const spark of sparks) {
-      const progress = (elapsed - spark.time) / 0.42;
-      ctx.globalAlpha = 1 - progress;
-      ctx.fillStyle = '#ffcf93';
-      for (let i = 0; i < 7; i++) {
-        const angle = i * Math.PI * 2 / 7;
-        const x = at(spark.x) + Math.cos(angle) * (8 + 22 * progress);
-        const y = ground - spark.y + Math.sin(angle) * (8 + 22 * progress);
-        ctx.fillRect(x, y, 3, 3);
+      const progress = (elapsed - spark.time) / 0.48;
+      const fade = 1 - progress;
+      for (let i = 0; i < 10; i++) {
+        const angle = i * Math.PI * 2 / 10 + progress * 0.8;
+        const reach = 10 + 34 * progress;
+        const x = at(spark.x) + Math.cos(angle) * reach;
+        const y = ground - spark.y + Math.sin(angle) * reach - progress * 12;
+        ctx.globalAlpha = fade;
+        ctx.fillStyle = i % 3 === 0 ? '#ffcf93' : i % 3 === 1 ? '#ff7d5c' : '#ffe6b0';
+        const size = 2.4 + (1 - progress) * 2;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
     ctx.globalAlpha = 1;
